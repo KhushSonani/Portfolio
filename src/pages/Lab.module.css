@@ -1,0 +1,202 @@
+.lab {
+  --line: color-mix(in srgb, var(--accent-b) 26%, var(--bg));
+  --muted: color-mix(in srgb, var(--text) 72%, var(--bg));
+  max-width: 1280px;
+  margin: auto;
+  padding: max(1rem, env(safe-area-inset-top)) max(4vw, env(safe-area-inset-right))
+    calc(6rem + env(safe-area-inset-bottom)) max(4vw, env(safe-area-inset-left));
+}
+.lab header,
+.bar,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.lab header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  padding: 0.5rem 9rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab {
+  padding-top: 0;
+}
+:global(.content):has(.lab) + :global(.sound) {
+  top: calc(0.5rem + env(safe-area-inset-top));
+  bottom: auto;
+  right: max(calc((100vw - 1280px) / 2 + 4vw), 4vw, env(safe-area-inset-right));
+  z-index: 3;
+}
+.lab header {
+  padding-top: calc(0.5rem + env(safe-area-inset-top));
+}
+.lab h1 {
+  font-size: clamp(1.7rem, 4vw, 3rem);
+}
+.lab h2 {
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+.lab output,
+.lab legend {
+  font: 0.75rem var(--mono);
+  color: var(--accent-b);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.lab button {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.75rem;
+}
+.lab button[aria-pressed='true'] {
+  background: var(--accent-b);
+  color: var(--bg);
+}
+.lab button:disabled {
+  opacity: 0.5;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 21rem;
+  gap: 3vw;
+  margin-top: 1.5rem;
+}
+.preview {
+  position: sticky;
+  top: 5rem;
+  align-self: start;
+  min-width: 0;
+}
+.bar {
+  margin-bottom: 0.8rem;
+}
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: clamp(18rem, 65dvh, 42rem);
+  border: 1px solid var(--line);
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 5rem color-mix(in srgb, var(--glow) 7%, transparent);
+}
+.reveal {
+  position: absolute;
+  inset: 0;
+  background: center / cover url('/art/kamar-taj.png');
+  opacity: 0.62;
+  pointer-events: none;
+}
+.lab p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin: 0.85rem 0;
+}
+.lab fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  min-width: 0;
+}
+.lab legend {
+  margin-bottom: 0.6rem;
+}
+.lab fieldset button {
+  padding: 0.25rem;
+}
+.lab label {
+  display: grid;
+  grid-template-columns: 4rem 1fr 3rem;
+  align-items: center;
+  min-height: 44px;
+  font: 0.8rem var(--mono);
+  text-transform: capitalize;
+}
+.lab span {
+  text-align: right;
+  color: var(--muted);
+}
+.lab input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  accent-color: var(--accent-b);
+  cursor: pointer;
+  margin: 0;
+}
+.actions {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+.actions button {
+  flex: 1;
+  padding: 0.25rem;
+}
+@media (max-width: 850px) {
+  .lab header {
+    padding-right: 3.4rem;
+  }
+  :global(.content):has(.lab) + :global(.sound) {
+    font-size: 0;
+    gap: 0;
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .layout {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+  .preview {
+    position: relative;
+    top: auto;
+  }
+  .stage {
+    height: clamp(15rem, 39dvh, 26rem);
+  }
+  .lab p {
+    font-size: 0.875rem;
+  }
+  .lab fieldset {
+    margin-bottom: 0.9rem;
+  }
+  .reveal {
+    background-image: url('/art/kamar-taj-mobile.png');
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+  .stage {
+    height: 60dvh;
+  }
+  .preview {
+    position: sticky;
+    top: 4rem;
+  }
+}
+@media (max-width: 640px) and (orientation: landscape) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .preview {
+    position: relative;
+  }
+}

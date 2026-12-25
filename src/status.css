@@ -1,0 +1,22 @@
+.boot,
+.missing {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 1.25rem;
+  padding: 2rem;
+}
+.missing h1 {
+  font-size: clamp(2rem, 6vw, 5rem);
+}
+.missing a,
+.boot {
+  color: var(--accent-b);
+}
+.missing a {
+  padding: 1rem;
+}
+.boot {
+  font: 500 1rem var(--display);
+}

@@ -1,0 +1,25 @@
+:root, [data-wave-node] {
+  --amount: calc(100% * var(--mix));
+  --bg: color-mix(in oklab, var(--night), var(--forest) var(--amount));
+  --accent-a: color-mix(in oklab, var(--crimson), var(--green-energy) var(--amount));
+  --accent-b: color-mix(in oklab, var(--orange), var(--lime) var(--amount));
+  --text: color-mix(in oklab, var(--parchment), var(--mint) var(--amount));
+  --vision-energy: color-mix(in oklab, var(--gold), var(--green-energy) var(--amount));
+  --strange-energy: color-mix(in oklab, var(--orange), var(--green-energy) var(--amount));
+  --vision-smoke: var(--accent-a);
+  --wanda-energy: var(--accent-a);
+  --glow: var(--strange-energy);
+  --smoke-wanda: var(--wanda-energy);
+  --smoke-strange: color-mix(in oklab, var(--orange), var(--green-energy) calc(80% * var(--mix)));
+  --logo-a: color-mix(in oklab, var(--gold), var(--lime) var(--amount));
+  --logo-b: var(--strange-energy);
+  --logo-c: color-mix(in oklab, var(--crimson), color-mix(in srgb, var(--green-energy) 42%, var(--forest)) var(--amount));
+  --temple-grade: hue-rotate(calc(112deg * var(--mix))) saturate(calc(1 - .18 * var(--mix)));
+}
+:where([data-wave-node]:is(h1, h2, h3, p)) { color: var(--text); }
+.theme-front {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+}

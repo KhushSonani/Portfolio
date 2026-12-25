@@ -1,0 +1,23 @@
+@property --mix {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+:root {
+  --orange: #ff8a1f;
+  --crimson: #d4192f;
+  --gold: #f4c563;
+  --lime: #b6ff3b;
+  --green-energy: #19d46a;
+  --night: #0d0807;
+  --forest: #050d09;
+  --parchment: #f3ece4;
+  --mint: #e9f5ee;
+  --display: 'Cinzel', Georgia, serif;
+  --body: 'DM Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --bronze: #c27a43;
+  --metal-shadow: #29160e;
+  --glyph: #ffeb9b;
+  --light: #fffdf3;
+}
