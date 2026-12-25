@@ -1,28 +1,13 @@
 {
-  "asOf": "2026-12-18",
-  "dates": {
-    "github.publicRepos": "2026-12-18",
-    "github.followers": "2026-12-18",
-    "github.contributions": "2026-12-18",
-    "github.streak": "2026-12-18",
-    "github.heatmap": "2026-12-18",
-    "github.languages": "2026-12-18",
-    "github.latest": "2026-12-18"
-  },
+  "asOf": "2026-12-25",
+  "dates": {},
   "data": {
     "github": {
-      "publicRepos": 9,
+      "publicRepos": 10,
       "followers": 14,
-      "contributions": 117,
-      "streak": 0,
+      "contributions": 124,
+      "streak": 1,
       "heatmap": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
         0,
         0,
         0,
@@ -127,7 +112,14 @@
         0,
         0,
         0,
-        0
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7
       ],
       "languages": [
         "JavaScript",
@@ -135,20 +127,20 @@
         "Python"
       ],
       "latest": {
-        "name": "KhushSonani",
-        "date": "2026-12-12"
+        "name": "Portfolio",
+        "date": "2026-12-25"
       }
     },
     "leetcode": {
       "rating": 2138,
       "maxRating": 2170,
-      "globalRank": 11282,
-      "topPercent": 1.31,
+      "globalRank": 11325,
+      "topPercent": 1.32,
       "contests": 60,
-      "solved": 1324,
-      "easy": 356,
-      "medium": 753,
-      "hard": 215,
+      "solved": 1337,
+      "easy": 358,
+      "medium": 762,
+      "hard": 217,
       "history": [
         1475,
         1411,
@@ -303,8 +295,8 @@
       "rating": 1708,
       "maxRating": 1708,
       "stars": 3,
-      "globalRank": 6886,
-      "countryRank": 6286
+      "globalRank": 6806,
+      "countryRank": 6217
     },
     "geeksforgeeks": {
       "score": 230,
