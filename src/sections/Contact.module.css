@@ -1,0 +1,441 @@
+.contact {
+  --stage:
+    radial-gradient(
+      ellipse at 32% 46%,
+      color-mix(in srgb, var(--wanda-energy) 19%, transparent),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 68% 46%,
+      color-mix(in srgb, var(--strange-energy) 18%, transparent),
+      transparent 43%
+    ),
+    var(--bg);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 0 0 env(safe-area-inset-bottom);
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--stage);
+  mask-image: var(--seam-mask);
+  pointer-events: none;
+  z-index: -1;
+}
+.contact h2 {
+  font-size: min(5dvh, 7vw);
+  height: 9dvh;
+  margin: 0;
+  display: grid;
+  align-items: end;
+  letter-spacing: 0.055em;
+  z-index: 4;
+}
+.contact h2:empty {
+  height: 1.15em;
+}
+.scene {
+  position: relative;
+  width: min(98vw, calc(var(--duo-height) * 696 / 590));
+  height: var(--duo-height);
+}
+.actor {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 55.46%;
+  --energy: var(--wanda-energy);
+  --turn: 145deg;
+}
+.actor[data-name='strange'] {
+  left: auto;
+  right: 0;
+  --energy: var(--strange-energy);
+  --turn: 112deg;
+}
+.actor[data-active='true'] {
+  z-index: 2;
+}
+.figure,
+.figure:is(:hover, :focus-visible, :active) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 12%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.figure > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.circle,
+.art,
+.sigil {
+  transition: opacity 0.75s;
+}
+.circle {
+  mix-blend-mode: screen;
+  filter: hue-rotate(calc(var(--turn) * var(--mix))) drop-shadow(0 0 10px var(--energy));
+}
+
+.art {
+  mask-image: var(--figure-mask);
+  mask-composite: intersect;
+  z-index: 1;
+}
+.sigil {
+  inset: 7% auto auto 11%;
+  width: 80%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px double var(--energy);
+  box-shadow:
+    0 0 14px var(--energy),
+    inset 0 0 14px var(--energy);
+  animation: spin 45s linear infinite;
+}
+.actor[data-name='strange'] .sigil {
+  top: 9%;
+  left: 9%;
+  animation-direction: reverse;
+}
+.sigil::before,
+.sigil::after,
+.mist::before,
+.mist::after,
+.flare::after {
+  content: '';
+  position: absolute;
+}
+.sigil::before {
+  inset: 4%;
+  border-radius: 50%;
+  border: 1px solid var(--energy);
+  background: repeating-conic-gradient(var(--energy) 0 1deg, transparent 1deg 6deg);
+  mask: radial-gradient(closest-side, transparent 95%, var(--bg) 96%);
+}
+.sigil::after {
+  inset: 15%;
+  border: 1px solid var(--energy);
+  rotate: 45deg;
+  opacity: 0.55;
+}
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.figure canvas {
+  z-index: 3;
+  filter: blur(1px) brightness(1.65);
+  mix-blend-mode: screen;
+}
+.mist {
+  mask-image: radial-gradient(ellipse 64% 46% at 50% 67%, var(--bg) 35%, transparent);
+  z-index: 2;
+  mix-blend-mode: screen;
+  filter: blur(13px);
+  opacity: 0.31;
+}
+.mist::before,
+.mist::after {
+  inset: 43% 0 0;
+  background:
+    radial-gradient(ellipse 48% 12% at 46% 80%, var(--energy), transparent),
+    radial-gradient(ellipse 26% 34% at 22% 56%, var(--energy), transparent),
+    radial-gradient(ellipse 35% 26% at 75% 72%, var(--energy), transparent);
+  animation: drift 6s ease-in-out infinite alternate;
+}
+.mist::after {
+  animation-delay: -4s;
+  scale: -1 1;
+  opacity: 0.56;
+}
+@keyframes drift {
+  from {
+    translate: -6% 4%;
+    opacity: 0.45;
+  }
+  to {
+    translate: 9% -15%;
+    opacity: 0.88;
+  }
+}
+.flare {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  left: 50%;
+  top: 34%;
+  width: 20%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, var(--light), var(--glow) 12%, transparent 96%);
+  mix-blend-mode: screen;
+  animation: flare 2.3s ease-in-out infinite alternate;
+}
+.flare::after {
+  inset: 48% -130%;
+  background: linear-gradient(90deg, transparent, var(--light), transparent);
+  filter: blur(2px);
+}
+@keyframes flare {
+  to {
+    scale: 0.74;
+    opacity: 0.72;
+  }
+}
+.actor[data-active='true'] :is(.art, .circle, .sigil) {
+  opacity: 0.42;
+}
+.actor[data-active='true'] .mist {
+  opacity: 0.52;
+}
+.field {
+  position: relative;
+  display: grid;
+  place-items: center;
+  --duo-height: 64dvh;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+.actor, .figure, .orbit canvas { pointer-events: none; }
+button.figure, .hotspot { pointer-events: auto; }
+.orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  --size: clamp(96px, 13dvh, 106px);
+}
+.orbit canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.orbit a {
+  --tint: var(--wanda-energy);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+  text-decoration: none;
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  font: 600 clamp(0.94rem, 1.22vw, 1.08rem) / 1.2 var(--body);
+  color: var(--text);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--bg) 97%, transparent) 54%,
+    transparent 82%
+  );
+}
+.orbit a:nth-of-type(even) {
+  --tint: var(--strange-energy);
+}
+.orbit a::before {
+  content: '';
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  box-shadow:
+    0 0 22px var(--tint),
+    inset 0 0 9px var(--tint);
+  opacity: var(--power, 0.48);
+}
+.orbit[data-lite='true'] a::before {
+  box-shadow: 0 0 9px var(--tint);
+}
+.orbit a span {
+  display: grid;
+  justify-items: center;
+  gap: 0.18rem;
+  position: relative;
+  text-shadow: 0 1px 3px var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border-radius: 50%;
+  padding: 0.3rem;
+}
+.orbit svg {
+  color: color-mix(in srgb, var(--tint) 66%, var(--light));
+}
+.orbit a:is(:hover, :focus-visible, :active) {
+  z-index: 2;
+  outline-offset: 4px;
+}
+.orbit a:focus-visible {
+  outline: 2px solid var(--text);
+}
+.orbit a small {
+  pointer-events: none;
+  display: none;
+  position: absolute;
+  top: 96%;
+  left: 50%;
+  translate: calc(-50% + var(--shift, 0px)) 0;
+  white-space: nowrap;
+  color: var(--text);
+  font: 500 0.9rem/1.4 var(--body);
+  padding: 0.4rem 0.8rem;
+  background: var(--bg);
+  border-radius: 1rem;
+  border: 1px solid var(--tint);
+}
+.orbit a[data-above='true'] small {
+  top: auto;
+  bottom: 96%;
+}
+.orbit a:is(:hover, :focus-visible, :active) small {
+  display: block;
+}
+.orbit:not([data-webgl]) a {
+  border: 5px double var(--bronze);
+  box-shadow: inset 0 0 10px var(--tint);
+}
+.orbit:not([data-ready]) a:nth-of-type(1) { left: 10%; top: 17%; }
+.orbit:not([data-ready]) a:nth-of-type(2) { left: 10%; top: 50%; }
+.orbit:not([data-ready]) a:nth-of-type(3) { left: 10%; top: 83%; }
+.orbit:not([data-ready]) a:nth-of-type(4) { left: 90%; top: 25%; }
+.orbit:not([data-ready]) a:nth-of-type(5) { left: 90%; top: 75%; }
+@media (max-width: 639px) {
+  .orbit:not([data-ready]) a:nth-of-type(1) { left: 17%; top: 10%; }
+  .orbit:not([data-ready]) a:nth-of-type(2) { left: 50%; top: 10%; }
+  .orbit:not([data-ready]) a:nth-of-type(3) { left: 83%; top: 10%; }
+  .orbit:not([data-ready]) a:nth-of-type(4) { left: 25%; top: 90%; }
+  .orbit:not([data-ready]) a:nth-of-type(5) { left: 75%; top: 90%; }
+}
+@media (max-width: 639px) {
+  .scene { min-width: 80vw; }
+  .field { --duo-height: 61dvh; }
+  .orbit {
+    --size: 68px;
+  }
+  .orbit a {
+    font-size: 0.67rem;
+  }
+  .orbit a span {
+    padding: 0.15rem;
+    gap: 0.05rem;
+  }
+  .orbit svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.contact:is([data-still='true'], [data-near='false']) .field :is(*),
+.contact:is([data-still='true'], [data-near='false']) .field *::before,
+.contact:is([data-still='true'], [data-near='false']) .field *::after {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact .field *,
+  .contact .field *::before,
+  .contact .field *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Re-light the spell over the foreground palm separately from the orbit. */
+.figure .palm {
+  inset: 29% auto auto 24%;
+  width: 18%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 2;
+  color: var(--energy);
+  background:
+    radial-gradient(circle, var(--light), currentColor 7%, transparent 29%),
+    repeating-radial-gradient(circle, transparent 0 18%, currentColor 19%, transparent 21%);
+  border: 2px double;
+  box-shadow:
+    inset 0 0 20px currentColor,
+    0 0 16px currentColor;
+  mix-blend-mode: screen;
+  animation: spin 16s linear infinite;
+  transition: opacity 0.65s;
+}
+.figure .palm::before,
+.figure .palm::after {
+  content: '';
+  position: absolute;
+  inset: 16%;
+  border: 1px solid;
+}
+.figure .palm::after {
+  rotate: 45deg;
+}
+.actor[data-name='strange'] .palm {
+  inset: 35% auto auto 18%;
+  width: 32%;
+}
+.actor[data-active='true'] .palm {
+  opacity: 0.32;
+}
+.figure:focus-visible {
+  outline-offset: -8px;
+  outline-color: var(--accent-b);
+}
+.contact[data-still='true'] .actor[data-active='true'] .art {
+  filter: drop-shadow(0 0 24px var(--energy));
+}
+
+.hotspot,
+.hotspot:is(:hover, :focus-visible, :active) {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  z-index: 4;
+  border-radius: 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  color: var(--energy);
+}
+.hotspot, .palm { --hint-color: var(--energy); }
+.orbit a { --hint-color: var(--tint); --hint-peak: .38; --hint-inset: 5%; }
+.hotspot:is(:hover, :focus-visible, :active) {
+  background: radial-gradient(
+    color-mix(in srgb, var(--light) 30%, transparent),
+    color-mix(in srgb, currentColor 25%, transparent) 65%,
+    transparent 72%
+  );
+  outline-offset: 3px;
+}
+

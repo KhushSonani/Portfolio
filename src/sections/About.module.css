@@ -1,0 +1,563 @@
+.figure {
+  position: relative;
+  justify-self: center;
+  width: min(32vw, 47svh, 440px);
+  aspect-ratio: 270/480;
+  isolation: isolate;
+}
+.figure::before {
+  content: '';
+  position: absolute;
+  inset: -8% -45%;
+  mask-image: var(--seam-mask);
+  background: radial-gradient(
+    ellipse,
+    color-mix(in srgb, var(--magic) 16%, transparent),
+    color-mix(in srgb, var(--mist) 36%, transparent) 32%,
+    transparent 67%
+  );
+}
+.art {
+  position: absolute;
+  height: 74%;
+  aspect-ratio: 993/1812;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  --cut: var(--art);
+  --energy: var(--magic);
+}
+.art img,
+.phase,
+.art::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.art picture {
+  position: absolute;
+  inset: 0;
+  mask-image: var(--figure-mask);
+  mask-composite: intersect;
+}
+.art img {
+  filter: brightness(0.77) saturate(0.82) contrast(1.08);
+  user-select: none;
+}
+.art::before {
+  content: '';
+  background: radial-gradient(
+    ellipse at var(--stone-x) var(--stone-y),
+    var(--magic),
+    transparent 65%
+  );
+  mask: var(--cut) center/100% 100%;
+  opacity: 0.65;
+}
+.art .trigger {
+  position: absolute;
+  left: var(--stone-x);
+  top: var(--stone-y);
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  border-radius: 50%;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.trigger::before,
+.trigger::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--magic);
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 9px var(--magic);
+}
+.trigger::after {
+  opacity: 0;
+}
+.trigger:is(:hover, :focus-visible, :active)::before {
+  opacity: 1;
+  background: radial-gradient(var(--magic), transparent 70%);
+}
+.trigger:is(:hover, :focus-visible, :active) .stone {
+  filter: brightness(1.6);
+}
+.stone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(var(--light), var(--magic) 65%);
+  box-shadow:
+    0 0 4px 2px var(--magic),
+    0 0 15px 5px var(--magic);
+}
+.phase {
+  mask: var(--cut) center/100% 100%;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at var(--stone-x) var(--stone-y), var(--magic), transparent 64%);
+}
+.phase i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--light);
+  box-shadow:
+    0 0 8px 3px var(--magic),
+    0 0 29px 9px var(--magic);
+}
+.card button:is(:hover, :focus-visible) {
+  border-color: var(--magic);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--magic) 30%, transparent);
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--fade),
+    visibility var(--fade);
+}
+.figure[data-leaving='true'] .orbit,
+.figure[data-open='true'] .orbit {
+  visibility: visible;
+  opacity: 1;
+}
+.orbit .orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  align-content: center;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--text);
+  font: 500 clamp(0.67rem, 0.9vw, 0.8rem) var(--body);
+  text-shadow:
+    0 1px 3px var(--bg),
+    0 0 6px var(--bg);
+}
+.figure[data-open='true'] .orb {
+  pointer-events: auto;
+}
+.orb b {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: clamp(32px, 3.2vw, 46px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--bg);
+  text-shadow: none;
+  font: 600 1.16rem var(--body);
+  background: radial-gradient(
+    var(--light) 14%,
+    color-mix(in srgb, var(--magic), var(--light)) 33%,
+    var(--magic) 50%,
+    var(--mist) 68%,
+    transparent 72%
+  );
+  box-shadow:
+    inset 0 0 4px var(--light),
+    0 0 var(--bloom) var(--mist),
+    0 0 calc(var(--bloom) * 0.6) var(--magic);
+  transition:
+    scale 0.2s,
+    filter 0.2s;
+}
+.orb:is(:hover, :focus-visible, :active) b {
+  scale: 1.16;
+  filter: brightness(1.45);
+}
+.card {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--magic);
+  width: min(24rem, 90vw);
+  padding: 0;
+  box-shadow: 0 0 36px color-mix(in srgb, var(--magic) 18%, transparent);
+}
+.card::backdrop {
+  background: color-mix(in srgb, var(--bg) 44%, transparent);
+}
+.card article {
+  margin: 6px;
+  padding: 2rem 1.35rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--magic) 38%, transparent);
+}
+.card article::before {
+  content: '◇ ─── ✧ ─── ◇';
+  color: var(--magic);
+}
+.card h3 {
+  font: 500 1.38rem var(--display);
+  color: var(--magic);
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+.card button {
+  border-color: var(--magic);
+  padding: 0 1rem;
+}
+.card button:first-child {
+  float: right;
+  font-size: 1.35rem;
+  margin: -1rem -0.65rem 0 0;
+  border: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (max-width: 700px), (pointer: coarse) {
+  .art {
+    --cut: var(--small-art);
+  }
+}
+@media (max-width: 639px) {
+  .card {
+    margin: auto auto 0;
+    width: 100%;
+    max-width: 100%;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .orb b {
+    width: 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+
+  .figure[data-open='true'] .trigger::after {
+    animation: ripple var(--sweep-time) ease-out;
+  }
+  @keyframes ripple {
+    from {
+      opacity: 1;
+      scale: 0.4;
+    }
+    to {
+      opacity: 0;
+      scale: 7;
+    }
+  }
+  .figure[data-open='true'] .stone {
+    animation: flare var(--sweep-time) ease-out forwards;
+  }
+  .figure[data-open='true'] .phase {
+    animation:
+      scan var(--sweep-time) var(--flare) linear forwards,
+      clear var(--restore) calc(var(--flare) + var(--sweep-time)) both;
+  }
+  .figure[data-open='true'] .phase i {
+    animation: line var(--sweep-time) var(--flare) linear forwards;
+  }
+  .figure[data-open='true'] img {
+    animation:
+      ghost var(--sweep-time) var(--flare) linear forwards,
+      solid var(--restore) calc(var(--flare) + var(--sweep-time)) forwards;
+  }
+  @keyframes ghost {
+    from {
+      mask-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--bg) 35%, transparent) 0 50%,
+        var(--bg) 50%
+      );
+      mask-size: 200% 100%;
+      mask-position: 100% 0;
+    }
+    to {
+      mask-image: linear-gradient(
+        to right,
+        color-mix(in srgb, var(--bg) 35%, transparent) 0 50%,
+        var(--bg) 50%
+      );
+      mask-size: 200% 100%;
+      mask-position: 0% 0;
+    }
+  }
+  @keyframes solid {
+    from {
+      mask-position: 0% 0;
+    }
+    to {
+      mask-position: 100% 0;
+    }
+  }
+  @keyframes scan {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes clear {
+    from {
+      opacity: 0.66;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes line {
+    from {
+      left: 0;
+    }
+    to {
+      left: 99%;
+    }
+  }
+  @keyframes flare {
+    0%,
+    100% {
+      scale: 1;
+    }
+    20%,
+    63% {
+      scale: 2;
+      filter: brightness(1.45);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stone {
+    animation: none;
+  }
+  .orbit {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-content: center;
+    gap: 0.25rem;
+    inset: auto -5% 3rem;
+    padding: 0.5rem 0;
+    background: var(--bg);
+  }
+  .orbit .orb {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+    color: var(--magic);
+    border: 1px solid currentColor;
+    font-size: 0.75rem;
+  }
+  .orb b {
+    align-self: center;
+    height: 20px;
+    width: 20px;
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .figure[data-lite='false'] .orb b::after {
+    content: '';
+    position: absolute;
+    right: 50%;
+    top: 50%;
+    width: 140%;
+    height: 6px;
+    transform-origin: right;
+    rotate: var(--tail);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--magic) 64%, transparent)
+    );
+    filter: blur(3px);
+    z-index: -1;
+  }
+}
+.section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  max-width: 1280px;
+  margin: auto;
+  min-height: 100svh;
+  padding: 5rem 5vw;
+  gap: 6%;
+}
+.copy {
+  position: relative;
+  z-index: 2;
+  max-width: 29rem;
+}
+.copy span {
+  font: 500 0.8rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: color-mix(in srgb, var(--magic), var(--text) 48%);
+}
+.copy span:before {
+  content: '';
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  vertical-align: middle;
+  background: var(--magic);
+  margin-right: 1rem;
+}
+.copy h2 {
+  font: 500 clamp(2rem, 4vw, 4rem) / 1.15 var(--display);
+  margin: 1rem 0 1.5rem;
+}
+.copy p {
+  font: 400 clamp(1rem, 1.3vw, 1.2rem) / 1.7 var(--body);
+  color: color-mix(in srgb, var(--text) 84%, transparent);
+  margin: 1rem 0;
+}
+@media (max-width: 639px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    padding: 4rem 7vw max(2rem, env(safe-area-inset-bottom));
+  }
+  .figure,
+  .figure:hover,
+  .figure:active {
+    width: min(65vw, 30svh);
+  }
+}
+
+@media (max-width: 639px) {
+  .art {
+    top: 19%;
+    height: 68%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure[data-open='true'] .art {
+    top: 1%;
+    height: max(50px, calc(100% - 16.5rem));
+  }
+  .figure[data-open='true'] .orbit {
+    background: none;
+  }
+  .figure[data-open='true'] .orb:last-child {
+    grid-column: 1/-1;
+  }
+}
+
+.card {
+  border-radius: 14px;
+  overflow-x: hidden;
+}
+.card article {
+  border-radius: 10px;
+}
+.trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--magic);
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 4px var(--magic));
+}
+.section:has(dialog[open]) .orb[aria-expanded='false'] {
+  filter: brightness(0.46);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card[open] .trace {
+    animation: drawFrame 0.48s ease-out both;
+  }
+  @keyframes drawFrame {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .card[open] article > * {
+    animation: ink 0.23s 0.28s ease-out both;
+  }
+  .card[open] article p {
+    animation-delay: 0.38s;
+  }
+  @keyframes ink {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+  .card[open]:before,
+  .card[open]:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 50% 24%, var(--magic), transparent 24%),
+      radial-gradient(ellipse at 24% 68%, var(--mist), transparent 22%);
+    filter: blur(9px);
+    animation: wisps 0.56s ease-out both;
+  }
+  .card[open]:after {
+    rotate: 180deg;
+  }
+  @keyframes wisps {
+    from {
+      scale: 0.3;
+      opacity: 0.9;
+      transform: rotate(-28deg);
+    }
+    to {
+      scale: 1;
+      opacity: 0;
+    }
+  }
+  .card[open][data-closing='true'] article > * {
+    animation: ink 0.17s reverse both;
+  }
+  .card[open][data-closing='true'] .trace {
+    animation: drawFrame 0.4s reverse both;
+  }
+}
+.card[open]::backdrop {
+  animation: veil 0.15s ease-out both;
+}
+.card[open][data-closing='true']::backdrop {
+  animation: unveil 0.15s ease-in both;
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes unveil {
+  to {
+    opacity: 0;
+  }
+}
+
+.trigger { --hint-color: var(--magic); --hint-inset: 9px; }
+.orb b { --hint-color: var(--magic); }
