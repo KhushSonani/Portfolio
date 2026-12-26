@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "dates": {},
   "data": {
     "github": {
@@ -8,7 +8,6 @@
       "contributions": 124,
       "streak": 1,
       "heatmap": [
-        0,
         0,
         0,
         0,
@@ -119,7 +118,8 @@
         0,
         0,
         0,
-        7
+        7,
+        0
       ],
       "languages": [
         "JavaScript",
