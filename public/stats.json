@@ -128,7 +128,7 @@
       ],
       "latest": {
         "name": "Portfolio",
-        "date": "2026-12-26"
+        "date": "2026-12-27"
       }
     },
     "leetcode": {
@@ -137,9 +137,9 @@
       "globalRank": 11325,
       "topPercent": 1.32,
       "contests": 60,
-      "solved": 1338,
-      "easy": 359,
-      "medium": 762,
+      "solved": 1340,
+      "easy": 360,
+      "medium": 763,
       "hard": 217,
       "history": [
         1475,
