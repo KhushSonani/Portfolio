@@ -1,14 +1,13 @@
 {
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "dates": {},
   "data": {
     "github": {
-      "publicRepos": 10,
+      "publicRepos": 9,
       "followers": 15,
-      "contributions": 124,
-      "streak": 1,
+      "contributions": 116,
+      "streak": 0,
       "heatmap": [
-        0,
         0,
         0,
         0,
@@ -119,11 +118,12 @@
         0,
         0,
         7,
+        0,
         0
       ],
       "languages": [
-        "JavaScript",
         "TypeScript",
+        "JavaScript",
         "Python"
       ],
       "latest": {
@@ -137,8 +137,8 @@
       "globalRank": 11325,
       "topPercent": 1.32,
       "contests": 60,
-      "solved": 1337,
-      "easy": 358,
+      "solved": 1338,
+      "easy": 359,
       "medium": 762,
       "hard": 217,
       "history": [
@@ -301,7 +301,7 @@
     "geeksforgeeks": {
       "score": 230,
       "solved": 85,
-      "instituteRank": 516,
+      "instituteRank": 515,
       "streak": 0
     }
   }
