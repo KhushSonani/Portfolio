@@ -128,7 +128,7 @@
       ],
       "latest": {
         "name": "Portfolio",
-        "date": "2026-12-29"
+        "date": "2026-12-30"
       }
     },
     "leetcode": {
@@ -295,8 +295,8 @@
       "rating": 1708,
       "maxRating": 1708,
       "stars": 3,
-      "globalRank": 6672,
-      "countryRank": 6095
+      "globalRank": 6754,
+      "countryRank": 6172
     },
     "geeksforgeeks": {
       "score": 230,
