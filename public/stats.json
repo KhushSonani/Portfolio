@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29",
+  "asOf": "2026-12-30",
   "dates": {},
   "data": {
     "github": {
@@ -8,7 +8,6 @@
       "contributions": 116,
       "streak": 0,
       "heatmap": [
-        0,
         0,
         0,
         0,
@@ -116,6 +115,7 @@
         0,
         0,
         7,
+        0,
         0,
         0,
         0,
@@ -295,8 +295,8 @@
       "rating": 1708,
       "maxRating": 1708,
       "stars": 3,
-      "globalRank": 6806,
-      "countryRank": 6217
+      "globalRank": 6672,
+      "countryRank": 6095
     },
     "geeksforgeeks": {
       "score": 230,
