@@ -4,7 +4,7 @@
   "data": {
     "github": {
       "publicRepos": 9,
-      "followers": 15,
+      "followers": 14,
       "contributions": 116,
       "streak": 0,
       "heatmap": [
@@ -128,7 +128,7 @@
       ],
       "latest": {
         "name": "Portfolio",
-        "date": "2026-12-30"
+        "date": "2026-12-31"
       }
     },
     "leetcode": {
@@ -295,8 +295,8 @@
       "rating": 1708,
       "maxRating": 1708,
       "stars": 3,
-      "globalRank": 6754,
-      "countryRank": 6172
+      "globalRank": 6950,
+      "countryRank": 6342
     },
     "geeksforgeeks": {
       "score": 230,
