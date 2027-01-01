@@ -4,7 +4,7 @@
   "data": {
     "github": {
       "publicRepos": 9,
-      "followers": 14,
+      "followers": 13,
       "contributions": 0,
       "streak": 0,
       "heatmap": [
@@ -128,14 +128,14 @@
       ],
       "latest": {
         "name": "Portfolio",
-        "date": "2026-12-31"
+        "date": "2027-01-01"
       }
     },
     "leetcode": {
       "rating": 2138,
       "maxRating": 2170,
-      "globalRank": 11325,
-      "topPercent": 1.32,
+      "globalRank": 11327,
+      "topPercent": 1.31,
       "contests": 60,
       "solved": 1341,
       "easy": 360,
@@ -295,8 +295,8 @@
       "rating": 1708,
       "maxRating": 1708,
       "stars": 3,
-      "globalRank": 6886,
-      "countryRank": 6286
+      "globalRank": 6754,
+      "countryRank": 6172
     },
     "geeksforgeeks": {
       "score": 230,
